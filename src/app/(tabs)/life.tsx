@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import theme from "../../theme";
 
 export default function Life() {
   return (
@@ -11,6 +12,7 @@ export default function Life() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: theme.background,
     alignItems: "center",
     justifyContent: "center",
   },
