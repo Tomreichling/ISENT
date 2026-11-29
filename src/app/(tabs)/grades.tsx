@@ -15,6 +15,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function Grades() {
   const [grade, setGrade] = useState<Grade[]>([]);
+  const [classGrade, setClassGrade] = useState<Grade[]>([]);
   const [credentials, setCredentials] = useState<Credentials | null>(null);
 
   async function load_credentials() {
@@ -48,6 +49,26 @@ export default function Grades() {
     load_grade();
   }, [credentials]);
 
+  async function load_class_grade() {
+    if (!credentials) {
+      return;
+    }
+    const response = await fetch(`${API_ENDPOINT}/notations/class`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Token: credentials.token,
+      },
+    });
+
+    const dataClass = await response.json();
+    setClassGrade(dataClass);
+  }
+
+  useEffect(() => {
+    load_class_grade();
+  }, [credentials]);
+
   if (grade === null) {
     return <ActivityIndicator />;
   }
@@ -59,6 +80,16 @@ export default function Grades() {
       sum += Number(item.note);
     }
     studentGPA = sum / grade.length;
+  }
+
+  let classGPA = 0;
+  if (classGrade && classGrade.length > 0) {
+    let sum2 = 0;
+    for (const item of classGrade) {
+      console.log(item.note);
+      sum2 += Number(item.note);
+    }
+    classGPA = sum2 / classGrade.length;
   }
 
   return (
@@ -76,7 +107,7 @@ export default function Grades() {
         <Text style={styles.averageLabel}>GPA (Grade Point Average)</Text>
         <Text style={styles.averageValue}>{studentGPA} / 20</Text>
         <View style={styles.separator} />
-        <Text style={styles.averageClass}>Class average : 13,1</Text>
+        <Text style={styles.averageClass}>Class average : {classGPA}</Text>
       </View>
 
       <Text style={styles.section}>Latest Grades</Text>
