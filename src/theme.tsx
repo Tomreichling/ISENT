@@ -5,11 +5,6 @@ export default {
   inactive: "#8E8E93",
   white: "#FFFFFF",
   black: "#000000",
-  lightRed : "#EEE2E4",
-  lightGreen: "",
-  lightPurple: "",
-  lightBlue: "",
-  lightYellow: "",
+  lightRed: "#EEE2E4",
   lightGray: "#EDEDEA",
-
 };

@@ -14,6 +14,10 @@ import { Credentials } from "../../types/user";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Login from "../../components/Login";
 
+function roundGrade(x: number): number {
+  return Math.round((x + Number.EPSILON) * 100) / 100;
+}
+
 export default function Grades() {
   const [grade, setGrade] = useState<Grade[]>([]);
   const [classGrade, setClassGrade] = useState<Grade[]>([]);
@@ -89,17 +93,16 @@ export default function Grades() {
     for (const item of grade) {
       sum += Number(item.note);
     }
-    studentGPA = sum / grade.length;
+    studentGPA = roundGrade(sum / grade.length);
   }
 
   let classGPA = 0;
   if (classGrade && classGrade.length > 0) {
     let sum2 = 0;
     for (const item of classGrade) {
-      console.log(item.note);
       sum2 += Number(item.note);
     }
-    classGPA = sum2 / classGrade.length;
+    classGPA = roundGrade(sum2 / classGrade.length);
   }
 
   return (
