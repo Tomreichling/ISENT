@@ -12,6 +12,7 @@ import { API_ENDPOINT, Grade } from "../../types/api";
 import GradeCard from "@/components/GradeCard";
 import { Credentials } from "../../types/user";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import Login from "../../components/Login";
 
 export default function Grades() {
   const [grade, setGrade] = useState<Grade[]>([]);
@@ -68,6 +69,15 @@ export default function Grades() {
   useEffect(() => {
     load_class_grade();
   }, [credentials]);
+
+  async function save_credentials(data: Credentials) {
+    setCredentials(data);
+    await AsyncStorage.setItem("credentials", JSON.stringify(data));
+  }
+
+  if (!credentials) {
+    return <Login callback={(data) => save_credentials(data)} />;
+  }
 
   if (grade === null) {
     return <ActivityIndicator />;
