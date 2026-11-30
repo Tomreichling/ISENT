@@ -1,16 +1,22 @@
-import { StyleSheet, Text, View, FlatList } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  FlatList,
+  ActivityIndicator,
+} from "react-native";
 import theme from "../../theme";
 import { Link } from "expo-router";
 import { Image } from "expo-image";
 import GradeCard from "@/components/GradeCard";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { API_ENDPOINT } from "../../types/api";
+import { API_ENDPOINT, Grade } from "../../types/api";
 import { Credentials } from "../../types/user";
 import Login from "../../components/Login";
 
 export default function Index() {
-  // const [grade, setGrade] = useState<Grade[]>([]);
+  const [grade, setGrade] = useState<Grade[]>([]);
   const [credentials, setCredentials] = useState<Credentials | null>(null);
 
   async function load_credentials() {
@@ -24,25 +30,25 @@ export default function Index() {
     load_credentials();
   }, []);
 
-  // async function load_grade() {
-  //   if (!credentials) {
-  //     return;
-  //   }
-  //   const response = await fetch(`${API_ENDPOINT}/notations`, {
-  //     method: "GET",
-  //     headers: {
-  //       Accept: "application/json",
-  //       Token: credentials.token,
-  //     },
-  //   });
+  async function load_grade() {
+    if (!credentials) {
+      return;
+    }
+    const response = await fetch(`${API_ENDPOINT}/notations`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Token: credentials.token,
+      },
+    });
 
-  //   const data = await response.json();
-  //   setGrade(data);
-  // }
+    const data = await response.json();
+    setGrade(data);
+  }
 
-  // useEffect(() => {
-  //   load_grade();
-  // }, [credentials]);
+  useEffect(() => {
+    load_grade();
+  }, [credentials]);
 
   async function save_credentials(data: Credentials) {
     setCredentials(data);
@@ -53,13 +59,15 @@ export default function Index() {
     return <Login callback={(data) => save_credentials(data)} />;
   }
 
-  // if (grade === null) {
-  //   return <ActivityIndicator />;
-  // }
+  if (grade === null) {
+    return <ActivityIndicator />;
+  }
 
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Text style={{ marginBottom: 100 }}>
+        Edit src/app/index.tsx to edit this screen.
+      </Text>
       <View style={{ flexDirection: "row" }}>
         <Text style={styles.title}> Latest Grades</Text>
         <Link href="/grades">
@@ -69,8 +77,9 @@ export default function Index() {
           />
         </Link>
       </View>
-      {/* <FlatList
+      <FlatList
         data={grade.slice(0, 2)}
+        style={styles.list}
         renderItem={({ item }) => (
           <GradeCard
             date={item.date}
@@ -79,7 +88,7 @@ export default function Index() {
             code={item.code}
           />
         )}
-      /> */}
+      />
     </View>
   );
 }
@@ -88,14 +97,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.background,
-    alignItems: "center",
-    justifyContent: "center",
   },
   title: {
     fontSize: 22,
     fontWeight: "600",
     color: theme.black,
-    marginBottom: 16,
+    marginBottom: 10,
     marginRight: 20,
+  },
+  list: {
+    margin: 20,
   },
 });
