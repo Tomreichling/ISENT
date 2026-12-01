@@ -17,3 +17,10 @@ export interface Agenda {
   rooms: string[];
   teachers: string[];
 }
+
+export interface Grade {
+  date: string;
+  name: string;
+  note: string;
+  code: string;
+}

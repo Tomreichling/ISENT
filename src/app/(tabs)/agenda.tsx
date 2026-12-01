@@ -1,10 +1,17 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import EDTCard from "../../components/EDTCard";
 import Login from "../../components/Login";
 import { Agenda, API_ENDPOINT } from "../../types/api";
 import { Credentials } from "../../types/user";
+import theme from "../../theme";
 
 export default function AgendaScreen() {
   const [courses, setCourses] = useState<Agenda[] | null>(null);
@@ -20,6 +27,15 @@ export default function AgendaScreen() {
   useEffect(() => {
     load_credentials();
   }, []);
+
+  async function save_credentials(data: Credentials) {
+    setCredentials(data);
+    await AsyncStorage.setItem("credentials", JSON.stringify(data));
+  }
+
+  if (!credentials) {
+    return <Login callback={(data) => save_credentials(data)} />;
+  }
 
   async function load_agenda() {
     if (!credentials) {
@@ -42,7 +58,7 @@ export default function AgendaScreen() {
         },
       },
     );
-  
+
     const events = await response.json();
 
     const agenda = events.map((event: Agenda): Agenda => ({
@@ -52,30 +68,23 @@ export default function AgendaScreen() {
       // teachers: Array.isArray(event.teachers) ? event.teachers : [],
     }));
 
-    setCourses(agenda); 
+    setCourses(agenda);
   }
 
   useEffect(() => {
     load_agenda();
   }, [credentials]);
 
-  async function save_credentials(data: Credentials) {
-    setCredentials(data);
-    await AsyncStorage.setItem("credentials", JSON.stringify(data));
-  }
-
-  if (!credentials) {
-    return <Login callback={save_credentials} />;
-  }
-
   if (courses === null) {
     return <ActivityIndicator />;
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+    >
       <Text style={styles.title}>Agenda</Text>
-      {/* <View></View> Ici ça va être le calendrier avec les mois infini */}
       <View style={styles.containerEDT}>
         <Text>Emploi du temps</Text>
       </View>
@@ -91,6 +100,7 @@ export default function AgendaScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: theme.background,
   },
   title: {
     fontSize: 30,
@@ -102,8 +112,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 2,
-    borderColor: "white",
-    backgroundColor: "white",
+    borderColor: theme.white,
+    backgroundColor: theme.white,
     borderRadius: 5,
     padding: 4,
   },
