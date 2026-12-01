@@ -54,7 +54,6 @@ export default function AgendaScreen() {
 
     const agenda = events.map((event: Agenda): Agenda => ({
       ...event,
-      subject: event.title,
       // rooms: Array.isArray(event.rooms) ? event.rooms : [],
       // teachers: Array.isArray(event.teachers) ? event.teachers : [],
     }));
@@ -76,7 +75,7 @@ export default function AgendaScreen() {
   }
 
   if (courses === null) {
-    return <ActivityIndicator />;
+    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
   }
 
   return (

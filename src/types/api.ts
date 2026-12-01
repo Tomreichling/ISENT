@@ -13,9 +13,7 @@ export interface Agenda {
   title: string;
   start: string;
   end: string;
-  subject: string;
-  rooms: string[];
-  teachers: string[];
+  className: string;
 }
 
 export interface Grade {

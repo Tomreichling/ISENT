@@ -1,16 +1,9 @@
-import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import theme from "../theme";
 
 import { Agenda } from "../types/api";
 
-export default function EDTCard({
-  start,
-  end,
-  subject,
-  rooms,
-  teachers,
-}: Agenda) {
+export default function EDTCard({ id, title, start, end, className }: Agenda) {
   const startTime = new Date(start).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
@@ -30,7 +23,7 @@ export default function EDTCard({
       </View>
       <View style={styles.card}>
         <View style={styles.content}>
-          <Text style={styles.subject}>{subject}</Text>
+          <Text style={styles.subject}>{title}</Text>
           {/* <Text style={styles.details}>{`Salle ${room} | ${teacher}`}</Text> */}
         </View>
       </View>
