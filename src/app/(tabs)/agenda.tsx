@@ -28,15 +28,6 @@ export default function AgendaScreen() {
     load_credentials();
   }, []);
 
-  async function save_credentials(data: Credentials) {
-    setCredentials(data);
-    await AsyncStorage.setItem("credentials", JSON.stringify(data));
-  }
-
-  if (!credentials) {
-    return <Login callback={(data) => save_credentials(data)} />;
-  }
-
   async function load_agenda() {
     if (!credentials) {
       return;
@@ -75,6 +66,15 @@ export default function AgendaScreen() {
     load_agenda();
   }, [credentials]);
 
+  async function save_credentials(data: Credentials) {
+    setCredentials(data);
+    await AsyncStorage.setItem("credentials", JSON.stringify(data));
+  }
+
+  if (!credentials) {
+    return <Login callback={(data) => save_credentials(data)} />;
+  }
+
   if (courses === null) {
     return <ActivityIndicator />;
   }
@@ -85,9 +85,6 @@ export default function AgendaScreen() {
       contentContainerStyle={styles.contentContainer}
     >
       <Text style={styles.title}>Agenda</Text>
-      <View style={styles.containerEDT}>
-        <Text>Emploi du temps</Text>
-      </View>
       <View style={styles.cardsContainer}>
         {courses.map((course) => (
           <EDTCard key={course.id} {...course} />
@@ -107,15 +104,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     alignItems: "flex-start",
     justifyContent: "flex-start",
-  },
-  containerEDT: {
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 2,
-    borderColor: theme.white,
-    backgroundColor: theme.white,
-    borderRadius: 5,
-    padding: 4,
   },
   cardsContainer: {
     gap: 12,
