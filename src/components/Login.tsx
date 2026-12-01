@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     padding: 20,
-    backgroundColor: theme.white,
+    backgroundColor: theme.background,
   },
   card: {
     backgroundColor: theme.white,
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
+    elevation: 2,
   },
   title: {
     fontSize: 24,

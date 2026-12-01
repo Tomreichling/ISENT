@@ -103,7 +103,9 @@ export default function Profile() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    backgroundColor: theme.background,
+    paddingHorizontal: 28,
+    paddingTop: 50,
   },
   buttons: {
     flex: 1,

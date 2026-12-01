@@ -136,6 +136,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
+    backgroundColor: theme.background,
+    alignItems: "center",
+    justifyContent: "center",
   },
   filtersList: {
     marginTop: 20,
