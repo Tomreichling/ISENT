@@ -12,8 +12,8 @@ export default function EDTCard({ start, end, subject, rooms, teachers }: Agenda
     hour: "2-digit",
     minute: "2-digit",
   });
-  const room = rooms.join(", ");
-  const teacher = teachers.join(", ");
+  // const room = rooms.join(", ");
+  // const teacher = teachers.join(", ");
 
   return (
     <View style={styles.container}>
@@ -24,7 +24,7 @@ export default function EDTCard({ start, end, subject, rooms, teachers }: Agenda
       <View style={styles.card}>
         <View style={styles.content}>
           <Text style={styles.subject}>{subject}</Text>
-          <Text style={styles.details}>{`Salle ${room} | ${teacher}`}</Text>
+          {/* <Text style={styles.details}>{`Salle ${room} | ${teacher}`}</Text> */}
         </View>
       </View>
     </View>

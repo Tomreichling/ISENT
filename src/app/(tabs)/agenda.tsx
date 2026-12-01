@@ -42,39 +42,17 @@ export default function AgendaScreen() {
         },
       },
     );
-
-    const events = await response.json();
   
-    //
+    const events = await response.json();
 
-    const agenda = await Promise.all(
-      events.map(async (event: Agenda): Promise<Agenda> => {
-        const detailsResponse = await fetch(
-          `${API_ENDPOINT}/agenda/event/${encodeURIComponent(event.id)}`,
-          {
-            method: "GET",
-            headers: {
-              Accept: "application/json",
-              Token: credentials.token,
-            },
-          },
-        );
-        const details = await detailsResponse.json();
-        return {
-          ...event,
-          subject:
-            details.subject || details.courseName ||
-            event.title.split(" - ")[2] ||
-            event.title,
-          rooms: details.rooms ?? [],
-          teachers: details.teachers ?? [],
-        };
-      }),
-    );
+    const agenda = events.map((event: Agenda): Agenda => ({
+      ...event,
+      subject: event.title,
+      // rooms: Array.isArray(event.rooms) ? event.rooms : [],
+      // teachers: Array.isArray(event.teachers) ? event.teachers : [],
+    }));
 
-//
-
-  setCourses(agenda);
+    setCourses(agenda); 
   }
 
   useEffect(() => {
@@ -126,10 +104,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "white",
     backgroundColor: "white",
-    borderRadius: 10,
+    borderRadius: 5,
     padding: 4,
-  },
-  containerDay: {
   },
   cardsContainer: {
     gap: 12,
