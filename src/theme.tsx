@@ -7,4 +7,5 @@ export default {
   black: "#000000",
   lightRed: "#EEE2E4",
   lightGray: "#EDEDEA",
+  activeGray: "#262322",
 };
