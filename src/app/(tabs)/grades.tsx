@@ -9,10 +9,11 @@ import {
 import { useState, useEffect } from "react";
 import theme from "../../theme";
 import { API_ENDPOINT, Grade } from "../../types/api";
-import GradeCard from "@/components/GradeCard";
+import GradeCard from "../../components/GradeCard";
 import { Credentials } from "../../types/user";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Login from "../../components/Login";
+import Title from "../../components/Title";
 
 function roundGrade(x: number): number {
   return Math.round((x + Number.EPSILON) * 100) / 100;
@@ -107,13 +108,13 @@ export default function Grades() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Your Grades</Text>
+      <Title label={`Your Grades`} />
 
       <View style={styles.row}>
         <View style={styles.chip}>
-          <Text style={styles.chipText}>Semester 2</Text>
+          <Text style={styles.chipText}>Semester x</Text>
         </View>
-        <Text style={styles.year}>ISEN3 2026-2027</Text>
+        <Text style={styles.year}>ISEN 20xx-20xx</Text>
       </View>
 
       <View style={styles.average}>
@@ -146,12 +147,6 @@ const styles = StyleSheet.create({
     backgroundColor: theme.background,
     paddingHorizontal: 28,
     paddingTop: 50,
-  },
-  title: {
-    fontSize: 34,
-    fontWeight: "700",
-    color: theme.black,
-    marginBottom: 20,
   },
   row: {
     flexDirection: "row",

@@ -8,12 +8,13 @@ import {
 import theme from "../../theme";
 import { Link } from "expo-router";
 import { Image } from "expo-image";
-import GradeCard from "@/components/GradeCard";
+import GradeCard from "../../components/GradeCard";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { API_ENDPOINT, Grade } from "../../types/api";
 import { Credentials } from "../../types/user";
 import Login from "../../components/Login";
+import Title from "../../components/Title";
 
 export default function Index() {
   const [grade, setGrade] = useState<Grade[]>([]);
@@ -65,9 +66,7 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <Text style={{ marginBottom: 100 }}>
-        Edit src/app/index.tsx to edit this screen.
-      </Text>
+      <Title label={`Hello !`} />
       <View style={{ flexDirection: "row" }}>
         <Text style={styles.title}> Latest Grades</Text>
         <Link href="/grades">
@@ -97,6 +96,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.background,
+    paddingHorizontal: 28,
+    paddingTop: 50,
   },
   title: {
     fontSize: 22,

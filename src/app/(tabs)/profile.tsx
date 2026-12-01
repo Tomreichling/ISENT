@@ -104,7 +104,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.background,
-    padding: 10,
+    paddingHorizontal: 28,
+    paddingTop: 50,
   },
   buttons: {
     flex: 1,
