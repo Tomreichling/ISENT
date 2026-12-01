@@ -1,24 +1,30 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Image } from "expo-image";
+import { Link } from "expo-router";
+import { useEffect, useState } from "react";
+import { StudentLifeEvent } from "../../types/life";
+
 import {
+  ActivityIndicator,
+  FlatList,
   StyleSheet,
   Text,
   View,
-  FlatList,
-  ActivityIndicator,
 } from "react-native";
-import theme from "../../theme";
-import { Link } from "expo-router";
-import { Image } from "expo-image";
+import EventCardHome from "../../components/EventCardHome";
 import GradeCard from "../../components/GradeCard";
-import { useState, useEffect } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { API_ENDPOINT, Grade } from "../../types/api";
-import { Credentials } from "../../types/user";
 import Login from "../../components/Login";
 import Title from "../../components/Title";
+import loadedEvents from "../../data/life.json";
+import theme from "../../theme";
+import { API_ENDPOINT, Grade } from "../../types/api";
+import { Credentials } from "../../types/user";
 
 export default function Index() {
   const [grade, setGrade] = useState<Grade[]>([]);
   const [credentials, setCredentials] = useState<Credentials | null>(null);
+  const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
+  const now = Date.now();
 
   async function load_credentials() {
     const storedCredentials = await AsyncStorage.getItem("credentials");
@@ -72,13 +78,12 @@ export default function Index() {
         <Link href="/grades">
           <Image
             source={require("../../../assets/tabsIcon/arrow.svg")}
-            style={{ width: 28, height: 28 }}
+            style={{ width: 24, height: 24 }}
           />
         </Link>
       </View>
       <FlatList
         data={grade.slice(0, 2)}
-        style={styles.list}
         renderItem={({ item }) => (
           <GradeCard
             date={item.date}
@@ -88,6 +93,11 @@ export default function Index() {
           />
         )}
       />
+      <FlatList
+        data={events.slice(0, 1)}
+        ListEmptyComponent={<Text>No events</Text>}
+        renderItem={({ item }) => <EventCardHome event={item} />}
+      />
     </View>
   );
 }
@@ -96,7 +106,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.background,
-    paddingHorizontal: 28,
+    paddingHorizontal: 12,
     paddingTop: 50,
   },
   title: {
@@ -105,8 +115,5 @@ const styles = StyleSheet.create({
     color: theme.black,
     marginBottom: 10,
     marginRight: 20,
-  },
-  list: {
-    margin: 20,
   },
 });
