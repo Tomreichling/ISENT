@@ -7,3 +7,10 @@ export interface ProfileInformations {
   birthDate: string;
   birthPlace: string;
 }
+
+export interface Grade {
+  date: string;
+  name: string;
+  note: string;
+  code: string;
+}
