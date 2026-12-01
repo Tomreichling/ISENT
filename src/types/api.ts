@@ -7,3 +7,13 @@ export interface ProfileInformations {
   birthDate: string;
   birthPlace: string;
 }
+
+export interface Agenda {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  subject: string;
+  rooms: string[];
+  teachers: string[];
+}
