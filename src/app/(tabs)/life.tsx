@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Pressable } from "react-native";
+import { FlatList, StyleSheet, Text, View, Pressable } from "react-native";
 import { useState } from "react";
 
 import Title from "../../components/Title";
@@ -27,7 +27,7 @@ export default function Life() {
 
   const events = filter === Filter.Upcoming ? UPCOMING : PAST;
 
-  return (
+  const HEADER = (
     <View style={styles.container}>
       <Title label={`Student life & events`} />
       <Text>Meet. Share. Have fun.</Text>
@@ -65,12 +65,18 @@ export default function Life() {
           </Text>
         </Pressable>
       </View>
-      <View style={styles.events}>
-        {events.map((event) => (
-          <EventCard key={event.date} event={event} />
-        ))}
-      </View>
     </View>
+  );
+
+  return (
+    <FlatList
+      data={events}
+      contentContainerStyle={styles.container}
+      ListHeaderComponent={HEADER}
+      ListEmptyComponent={<Text>No events</Text>}
+      keyExtractor={(item) => String(item.date)}
+      renderItem={({ item }) => <EventCard key={item.date} event={item} />}
+    />
   );
 }
 

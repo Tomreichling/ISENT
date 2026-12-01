@@ -16,12 +16,12 @@ function formatEventDate(isoDate: string) {
     return { day: "--", month: "---", time: "--:--" };
   }
 
-  const day = date.toLocaleDateString("fr-FR", { day: "2-digit" });
+  const day = date.toLocaleDateString("en-US", { day: "2-digit" });
   const month = date
-    .toLocaleDateString("fr-FR", { month: "short" })
+    .toLocaleDateString("en-US", { month: "short" })
     .replace(".", "")
     .toUpperCase();
-  const time = date.toLocaleTimeString("fr-FR", {
+  const time = date.toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
   });
