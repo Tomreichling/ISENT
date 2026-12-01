@@ -1,4 +1,5 @@
 export interface StudentLifeEvent {
+  id: string;
   title: string;
   subtitle?: string;
   author: string;

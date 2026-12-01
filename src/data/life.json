@@ -1,5 +1,6 @@
 [
   {
+    "id": "61ddbac443443edf06fa",
     "title": "Neon-Dawn",
     "subtitle": "PREMIÈRE ÉDITION",
     "author": "ISEN Engineering",
@@ -10,6 +11,7 @@
     "content": "Le NEON-DAWN est un hackathon d’une semaine proposé par l'ISENENGINEERING pendant lequel vous aurez, en équipes de 3 à 6 personnes, pour objectif de mettre des satellites en orbite autour de la Terre. Pour rendre cela réalisable, vous pourrez faire usage de nombreux outils et documentations mises à votre disposition pour accomplir des objectifs en échange d’XP."
   },
   {
+    "id": "07dc2702524fc72aadd7",
     "title": "Week-End d'Intégration",
     "subtitle": "WEI 2026",
     "author": "BDE Formul'ISEN",
@@ -18,6 +20,7 @@
     "content": "Participez au Week-End d'Intégration, pour passer un week-end entier au camping et faire des rencontres et tout en profitant d'un bon moment."
   },
   {
+    "id": "9cee9899eb84d6d4bd8a",
     "title": "Journée de Cohésion",
     "subtitle": "au Mourillon",
     "author": "Équipe Vie étudiante",

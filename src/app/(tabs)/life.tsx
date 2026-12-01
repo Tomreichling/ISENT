@@ -1,5 +1,6 @@
 import { FlatList, StyleSheet, Text, View, Pressable } from "react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Title from "../../components/Title";
 import EventCard from "../../components/EventCard";
@@ -11,10 +12,12 @@ import loadedEvents from "../../data/life.json";
 enum Filter {
   Upcoming,
   Past,
+  Liked,
 }
 
 const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
 const now = Date.now();
+const ALL = events;
 const UPCOMING = events
   .filter((event) => Date.parse(event.date) >= now)
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -24,8 +27,35 @@ const PAST = events
 
 export default function Life() {
   const [filter, setFilter] = useState<Filter>(Filter.Upcoming);
+  const [likes, setLikes] = useState<string[]>([]);
 
-  const events = filter === Filter.Upcoming ? UPCOMING : PAST;
+  async function load_likes() {
+    const loaded = await AsyncStorage.getItem("student-life-liked");
+    if (loaded !== null) {
+      setLikes(JSON.parse(loaded));
+    }
+  }
+  useEffect(() => {
+    load_likes();
+  }, []);
+
+  const events =
+    filter === Filter.Upcoming
+      ? UPCOMING
+      : filter === Filter.Past
+        ? PAST
+        : ALL.filter((e) => likes.includes(e.id));
+
+  async function toggleLike(id: string) {
+    let new_likes: string[] = [];
+    if (likes.includes(id)) {
+      new_likes = likes.filter((n) => n !== id);
+    } else {
+      new_likes = [...likes, id];
+    }
+    setLikes(new_likes);
+    await AsyncStorage.setItem("student-life-liked", JSON.stringify(new_likes));
+  }
 
   const HEADER = (
     <View style={styles.container}>
@@ -64,6 +94,22 @@ export default function Life() {
             Past events
           </Text>
         </Pressable>
+        <Pressable
+          onPress={() => setFilter(Filter.Liked)}
+          style={
+            filter == Filter.Liked
+              ? styles.filterBadgeActive
+              : styles.filterBadgeInactive
+          }
+        >
+          <Text
+            style={{
+              color: filter == Filter.Liked ? theme.white : theme.activeGray,
+            }}
+          >
+            Liked
+          </Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -74,8 +120,14 @@ export default function Life() {
       contentContainerStyle={styles.container}
       ListHeaderComponent={HEADER}
       ListEmptyComponent={<Text>No events</Text>}
-      keyExtractor={(item) => String(item.date)}
-      renderItem={({ item }) => <EventCard key={item.date} event={item} />}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => (
+        <EventCard
+          event={item}
+          liked={likes.includes(item.id)}
+          onToggle={() => toggleLike(item.id)}
+        />
+      )}
     />
   );
 }

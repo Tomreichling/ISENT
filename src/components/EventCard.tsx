@@ -1,11 +1,5 @@
-import {
-  Image,
-  StyleSheet,
-  Text,
-  View,
-  Pressable,
-  Linking,
-} from "react-native";
+import { StyleSheet, Text, View, Pressable, Linking } from "react-native";
+import { Image } from "expo-image";
 import theme from "../theme";
 import { StudentLifeEvent } from "../types/life";
 
@@ -29,7 +23,15 @@ function formatEventDate(isoDate: string) {
   return { day, month, time };
 }
 
-export default function EventCard({ event }: { event: StudentLifeEvent }) {
+export default function EventCard({
+  event,
+  liked,
+  onToggle,
+}: {
+  event: StudentLifeEvent;
+  liked: boolean;
+  onToggle: any;
+}) {
   const { day, month, time } = formatEventDate(event.date);
 
   const handleOpenUrl = async () => {
@@ -58,6 +60,23 @@ export default function EventCard({ event }: { event: StudentLifeEvent }) {
             </Text>
           ) : null}
         </View>
+
+        <Pressable onPress={onToggle}>
+          {/*<Text>{liked ? "Liked ✓" : "Like"}</Text>*/}
+          {liked ? (
+            <Image
+              source={require("../../assets/icons/heart-off.svg")}
+              style={{ width: 24, height: 24 }}
+              tintColor={theme.primary}
+            />
+          ) : (
+            <Image
+              source={require("../../assets/icons/heart.svg")}
+              style={{ width: 24, height: 24 }}
+              tintColor={theme.black}
+            />
+          )}
+        </Pressable>
       </View>
 
       <View style={styles.metaContainer}>
