@@ -1,32 +1,18 @@
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import EDTCard from "../../components/EDTCard";
-import Login from "../../components/Login";
 import { Agenda, API_ENDPOINT } from "../../types/api";
-import { Credentials } from "../../types/user";
 import theme from "../../theme";
+import Loading from "../../components/Loading";
+import { useCredentials, logout } from "../../utils/credentials";
 
 export default function AgendaScreen() {
   const [courses, setCourses] = useState<Agenda[] | null>(null);
-  const [credentials, setCredentials] = useState<Credentials | null>(null);
 
-  async function load_credentials() {
-    const storedCredentials = await AsyncStorage.getItem("credentials");
-    if (storedCredentials !== null) {
-      setCredentials(JSON.parse(storedCredentials) as Credentials);
-    }
+  const credentials = useCredentials();
+  if (!credentials) {
+    return;
   }
-
-  useEffect(() => {
-    load_credentials();
-  }, []);
 
   async function load_agenda() {
     if (!credentials) {
@@ -49,6 +35,10 @@ export default function AgendaScreen() {
         },
       },
     );
+    if (!response.ok) {
+      await logout();
+      return;
+    }
 
     const events = await response.json();
 
@@ -65,17 +55,8 @@ export default function AgendaScreen() {
     load_agenda();
   }, [credentials]);
 
-  async function save_credentials(data: Credentials) {
-    setCredentials(data);
-    await AsyncStorage.setItem("credentials", JSON.stringify(data));
-  }
-
-  if (!credentials) {
-    return <Login callback={(data) => save_credentials(data)} />;
-  }
-
-  if (courses === null) {
-    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+  if (!courses) {
+    return <Loading />;
   }
 
   return (
