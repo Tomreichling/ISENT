@@ -69,9 +69,9 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <Title label={`Hello ${betterFirstName} !`} />
+      <Text style={styles.title}>{`Hello ${betterFirstName} !`} </Text>
       <View style={{ flexDirection: "row" }}>
-        <Text style={styles.title}> Latest Grades</Text>
+        <Text style={styles.titleGrade}> Latest Grades</Text>
         <Link href="/grades">
           <Image
             source={require("../../../assets/tabsIcon/arrow.svg")}
@@ -101,8 +101,15 @@ const styles = StyleSheet.create({
     backgroundColor: theme.background,
     paddingHorizontal: 28,
     paddingTop: 50,
+    gap: 10
   },
   title: {
+    fontSize: 33,
+    fontWeight: "600",
+    color: theme.black,
+    paddingLeft: 5,
+  },
+  titleGrade: {
     fontSize: 22,
     fontWeight: "600",
     color: theme.black,
