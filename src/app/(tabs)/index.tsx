@@ -64,9 +64,12 @@ export default function Index() {
     return <ActivityIndicator />;
   }
 
+  const firstName = credentials.username.split(".")[0];
+  const betterFirstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase(); //We just want to put the first letter to UpperCase with this
+
   return (
     <View style={styles.container}>
-      <Title label={`Hello !`} />
+      <Title label={`Hello ${betterFirstName} !`} />
       <View style={{ flexDirection: "row" }}>
         <Text style={styles.title}> Latest Grades</Text>
         <Link href="/grades">
