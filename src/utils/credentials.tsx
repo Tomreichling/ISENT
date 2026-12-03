@@ -29,9 +29,9 @@ export async function setCredentials(c: Credentials) {
 }
 
 export async function logout() {
-  credentials = null;
-  await AsyncStorage.removeItem("credentials");
+  credentials = false;
   notifyListeners();
+  await AsyncStorage.removeItem("credentials");
 }
 
 export function useCredentials() {

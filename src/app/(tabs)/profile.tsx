@@ -16,9 +16,6 @@ export default function Profile() {
   const [infos, setInfos] = useState<ProfileInformations | null>(null);
 
   const credentials = useCredentials();
-  if (!credentials) {
-    return;
-  }
 
   async function load_info() {
     if (!credentials) {
@@ -38,9 +35,14 @@ export default function Profile() {
     const data = await response.json();
     setInfos(data);
   }
+
   useEffect(() => {
     load_info();
   }, [credentials]);
+
+  if (!credentials) {
+    return null;
+  }
 
   if (infos == null) {
     return <Loading />;

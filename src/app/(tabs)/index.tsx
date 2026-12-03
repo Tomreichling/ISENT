@@ -10,12 +10,9 @@ import Loading from "../../components/Loading";
 import { useCredentials, logout } from "../../utils/credentials";
 
 export default function Index() {
-  const [grade, setGrade] = useState<Grade[]>([]);
+  const [grade, setGrade] = useState<Grade[] | null>(null);
 
   const credentials = useCredentials();
-  if (!credentials) {
-    return;
-  }
 
   async function load_grade() {
     if (!credentials) {
@@ -39,6 +36,10 @@ export default function Index() {
   useEffect(() => {
     load_grade();
   }, [credentials]);
+
+  if (!credentials) {
+    return null;
+  }
 
   if (!grade) {
     return <Loading />;

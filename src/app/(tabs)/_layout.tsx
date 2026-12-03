@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Image } from "expo-image";
 import { Tabs } from "expo-router";
 
@@ -12,7 +11,7 @@ export default function TabsLayout() {
 
   if (credentials == null) {
     return <Loading />;
-  } else if (credentials == false) {
+  } else if (credentials === false) {
     return <Login callback={(data) => setCredentials(data)} />;
   }
 

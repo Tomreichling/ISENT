@@ -10,9 +10,6 @@ export default function AgendaScreen() {
   const [courses, setCourses] = useState<Agenda[] | null>(null);
 
   const credentials = useCredentials();
-  if (!credentials) {
-    return;
-  }
 
   async function load_agenda() {
     if (!credentials) {
@@ -54,6 +51,10 @@ export default function AgendaScreen() {
   useEffect(() => {
     load_agenda();
   }, [credentials]);
+
+  if (!credentials) {
+    return null;
+  }
 
   if (!courses) {
     return <Loading />;

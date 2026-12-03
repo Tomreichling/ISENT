@@ -12,13 +12,10 @@ function roundGrade(x: number): number {
 }
 
 export default function Grades() {
-  const [grade, setGrade] = useState<Grade[]>([]);
+  const [grade, setGrade] = useState<Grade[] | null>(null);
   const [classGrade, setClassGrade] = useState<Grade[]>([]);
 
   const credentials = useCredentials();
-  if (!credentials) {
-    return;
-  }
 
   async function load_grade() {
     if (!credentials) {
@@ -62,6 +59,10 @@ export default function Grades() {
   useEffect(() => {
     load_class_grade();
   }, [credentials]);
+
+  if (!credentials) {
+    return null;
+  }
 
   if (!grade) {
     return <Loading />;
