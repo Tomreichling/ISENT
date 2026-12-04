@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -13,6 +12,7 @@ import {
 import theme from "../theme";
 import { API_ENDPOINT } from "../types/api";
 import { Credentials } from "../types/user";
+import Loading from "./Loading";
 
 interface LoginElement {
   callback: (data: Credentials) => void;
@@ -105,7 +105,7 @@ export default function Login({ callback }: LoginElement) {
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator color="#fff" />
+            <Loading color={theme.white} />
           ) : (
             <Text style={styles.buttonText}>Login</Text>
           )}

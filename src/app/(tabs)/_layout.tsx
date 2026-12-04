@@ -1,8 +1,20 @@
 import { Image } from "expo-image";
 import { Tabs } from "expo-router";
+
 import theme from "../../theme";
+import Login from "../../components/Login";
+import Loading from "../../components/Loading";
+import { setCredentials, useCredentials } from "../../utils/credentials";
 
 export default function TabsLayout() {
+  const credentials = useCredentials();
+
+  if (credentials == null) {
+    return <Loading />;
+  } else if (credentials === false) {
+    return <Login callback={(data) => setCredentials(data)} />;
+  }
+
   return (
     <Tabs
       screenOptions={{
@@ -13,7 +25,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title:"Home",
+          title: "Home",
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <Image
@@ -27,7 +39,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="agenda"
         options={{
-          title:"Agenda",
+          title: "Agenda",
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <Image
@@ -41,7 +53,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="grades"
         options={{
-          title:"Grades",
+          title: "Grades",
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <Image
@@ -55,7 +67,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="life"
         options={{
-          title:"Life",
+          title: "Life",
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <Image
@@ -69,7 +81,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title:"Profile",
+          title: "Profile",
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <Image

@@ -1,39 +1,21 @@
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  FlatList,
-  ActivityIndicator,
-} from "react-native";
+import { StyleSheet, Text, View, FlatList } from "react-native";
 import { useState, useEffect } from "react";
 import theme from "../../theme";
 import { API_ENDPOINT, Grade } from "../../types/api";
 import GradeCard from "../../components/GradeCard";
-import { Credentials } from "../../types/user";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import Login from "../../components/Login";
 import Title from "../../components/Title";
+import Loading from "../../components/Loading";
+import { useCredentials, logout } from "../../utils/credentials";
 
 function roundGrade(x: number): number {
   return Math.round((x + Number.EPSILON) * 100) / 100;
 }
 
 export default function Grades() {
-  const [grade, setGrade] = useState<Grade[]>([]);
+  const [grade, setGrade] = useState<Grade[] | null>(null);
   const [classGrade, setClassGrade] = useState<Grade[]>([]);
-  const [credentials, setCredentials] = useState<Credentials | null>(null);
 
-  async function load_credentials() {
-    const storedCredentials = await AsyncStorage.getItem("credentials");
-    if (storedCredentials !== null) {
-      setCredentials(JSON.parse(storedCredentials) as Credentials);
-    }
-  }
-
-  useEffect(() => {
-    load_credentials();
-  }, []);
+  const credentials = useCredentials();
 
   async function load_grade() {
     if (!credentials) {
@@ -66,7 +48,10 @@ export default function Grades() {
         Token: credentials.token,
       },
     });
-
+    if (!response.ok) {
+      await logout();
+      return;
+    }
     const dataClass = await response.json();
     setClassGrade(dataClass);
   }
@@ -75,17 +60,12 @@ export default function Grades() {
     load_class_grade();
   }, [credentials]);
 
-  async function save_credentials(data: Credentials) {
-    setCredentials(data);
-    await AsyncStorage.setItem("credentials", JSON.stringify(data));
-  }
-
   if (!credentials) {
-    return <Login callback={(data) => save_credentials(data)} />;
+    return null;
   }
 
-  if (grade === null) {
-    return <ActivityIndicator />;
+  if (!grade) {
+    return <Loading />;
   }
 
   let studentGPA = 0;
