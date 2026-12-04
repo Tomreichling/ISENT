@@ -11,8 +11,10 @@ export default function Title({ label }: TitleElement) {
 
 const styles = StyleSheet.create({
   title: {
-    fontWeight: "bold",
-    fontSize: 20,
+    fontWeight: "600",
+    fontSize: 33,
     marginVertical: 10,
+    color: theme.black,
+    paddingLeft: 5,
   },
 });
