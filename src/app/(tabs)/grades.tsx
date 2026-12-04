@@ -106,10 +106,18 @@ export default function Grades() {
     classGPA = roundGrade(sum2 / classGrade.length);
   }
 
-  const semesterCode = grade[0]?.code.split("_").find((part) => part.startsWith("S"));
-  const semester = semesterCode ? `Semester ${semesterCode.slice(1)}` : "Semester N/A";
+  const semesterCode = grade[0]?.code
+    .split("_")
+    .find((part) => part.startsWith("S"));
+  const semester = semesterCode
+    ? `Semester ${semesterCode.slice(1)}`
+    : "Semester N/A";
   const currentYear = new Date().getFullYear();
-  const academicYear = `${currentYear}-${currentYear + 1}`;
+  const currentMonth = new Date().getMonth();
+  const academicYear =
+    currentMonth >= 9 - 1 // September
+      ? `${currentYear}-${currentYear + 1}`
+      : `${currentYear - 1}-${currentYear}`;
 
   return (
     <View style={styles.container}>

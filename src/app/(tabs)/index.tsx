@@ -65,13 +65,14 @@ export default function Index() {
   }
 
   const firstName = credentials.username.split(".")[0];
-  const betterFirstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase(); //We just want to put the first letter to UpperCase with this
+  const betterFirstName =
+    firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase(); //We just want to put the first letter to UpperCase with this
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{`Hello ${betterFirstName} !`} </Text>
+      <Title label={`Hello ${betterFirstName} !`} />
       <View style={{ flexDirection: "row" }}>
-        <Text style={styles.titleGrade}> Latest Grades</Text>
+        <Text style={styles.title}> Latest Grades</Text>
         <Link href="/grades">
           <Image
             source={require("../../../assets/tabsIcon/arrow.svg")}
@@ -101,15 +102,9 @@ const styles = StyleSheet.create({
     backgroundColor: theme.background,
     paddingHorizontal: 28,
     paddingTop: 50,
-    gap: 10
+    gap: 10,
   },
   title: {
-    fontSize: 33,
-    fontWeight: "600",
-    color: theme.black,
-    paddingLeft: 5,
-  },
-  titleGrade: {
     fontSize: 22,
     fontWeight: "600",
     color: theme.black,
