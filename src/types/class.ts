@@ -12,8 +12,8 @@ export interface Class {
   end: string;
 }
 
-export const DEFAULT_CLASS: Class = {
-  id: "0",
+export const DEFAULT_CLASS: (id: string) => Class = (id) => ({
+  id: id,
   subject: "Something went wrong",
   type: "ERROR",
   rooms: [],
@@ -24,4 +24,4 @@ export const DEFAULT_CLASS: Class = {
   module: "",
   start: "",
   end: "",
-};
+});

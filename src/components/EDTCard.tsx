@@ -23,9 +23,9 @@ export default function EDTCard({ c }: { c: Class }) {
         <View style={styles.content}>
           <Text style={styles.subject}>{c.subject}</Text>
           <Text style={styles.details}>{c.type}</Text>
-          <Text
-            style={styles.details}
-          >{`Rooms: ${c.rooms.join(", ") || "—"} | Teachers: ${c.teachers.join(", ") || "—"}`}</Text>
+          <Text style={styles.details}>
+            {`${(c.rooms ?? []).join(", ") || "-"} | ${(c.teachers ?? []).join(", ") || "-"}`}
+          </Text>
         </View>
       </View>
     </View>
@@ -54,7 +54,6 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    height: 100,
     backgroundColor: theme.lightRed,
     borderRadius: 20,
     flexDirection: "row",
