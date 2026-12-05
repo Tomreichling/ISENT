@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { Link } from "expo-router";
 import { useEffect, useState } from "react";
@@ -18,11 +17,11 @@ import Title from "../../components/Title";
 import loadedEvents from "../../data/life.json";
 import theme from "../../theme";
 import { API_ENDPOINT, Grade } from "../../types/api";
-import { Credentials } from "../../types/user";
+import Loading from "../../components/Loading";
+import { useCredentials, logout } from "../../utils/credentials";
 
 export default function Index() {
   const [grade, setGrade] = useState<Grade[]>([]);
-  const [credentials, setCredentials] = useState<Credentials | null>(null);
   const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
   const now = Date.now();
 
@@ -31,16 +30,7 @@ export default function Index() {
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
     .slice(0, 1);
 
-  async function load_credentials() {
-    const storedCredentials = await AsyncStorage.getItem("credentials");
-    if (storedCredentials !== null) {
-      setCredentials(JSON.parse(storedCredentials) as Credentials);
-    }
-  }
-
-  useEffect(() => {
-    load_credentials();
-  }, []);
+  const credentials = useCredentials();
 
   async function load_grade() {
     if (!credentials) {
@@ -53,7 +43,10 @@ export default function Index() {
         Token: credentials.token,
       },
     });
-
+    if (!response.ok) {
+      await logout();
+      return;
+    }
     const data = await response.json();
     setGrade(data);
   }
@@ -62,17 +55,12 @@ export default function Index() {
     load_grade();
   }, [credentials]);
 
-  async function save_credentials(data: Credentials) {
-    setCredentials(data);
-    await AsyncStorage.setItem("credentials", JSON.stringify(data));
-  }
-
   if (!credentials) {
-    return <Login callback={(data) => save_credentials(data)} />;
+    return null;
   }
 
-  if (grade === null) {
-    return <ActivityIndicator />;
+  if (!grade) {
+    return <Loading />;
   }
 
   return (

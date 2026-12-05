@@ -1,41 +1,21 @@
 import { useState, useEffect } from "react";
-import {
-  ActivityIndicator,
-  StyleSheet,
-  Text,
-  View,
-  Pressable,
-} from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { StyleSheet, Text, View, Pressable } from "react-native";
 
 import Title from "../../components/Title";
 import Card from "../../components/Card";
-import { Credentials } from "../../types/user";
 import theme from "../../theme";
-import Login from "../../components/Login";
 import { API_ENDPOINT, ProfileInformations } from "../../types/api";
+import Loading from "../../components/Loading";
+import {
+  setCredentials,
+  useCredentials,
+  logout,
+} from "../../utils/credentials";
 
 export default function Profile() {
   const [infos, setInfos] = useState<ProfileInformations | null>(null);
-  const [credentials, setCredentials] = useState<Credentials | null>(null);
-  const [checkingAuth, setCheckingAuth] = useState(true);
 
-  async function logout() {
-    setCredentials(null);
-    setInfos(null);
-    await AsyncStorage.removeItem("credentials");
-  }
-
-  async function load_credentials() {
-    const credentials = await AsyncStorage.getItem("credentials");
-    if (credentials !== null) {
-      setCredentials(JSON.parse(credentials));
-    }
-    setCheckingAuth(false);
-  }
-  useEffect(() => {
-    load_credentials();
-  }, []);
+  const credentials = useCredentials();
 
   async function load_info() {
     if (!credentials) {
@@ -55,25 +35,17 @@ export default function Profile() {
     const data = await response.json();
     setInfos(data);
   }
+
   useEffect(() => {
     load_info();
   }, [credentials]);
 
-  async function save_credentials(data: Credentials) {
-    setCredentials(data);
-    await AsyncStorage.setItem("credentials", JSON.stringify(data));
-  }
-
-  if (checkingAuth) {
-    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
-  }
-
   if (!credentials) {
-    return <Login callback={(data) => save_credentials(data)} />;
+    return null;
   }
 
   if (infos == null) {
-    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+    return <Loading />;
   }
 
   return (

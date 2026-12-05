@@ -8,6 +8,14 @@ export interface ProfileInformations {
   birthPlace: string;
 }
 
+export interface Agenda {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  className: string;
+}
+
 export interface Grade {
   date: string;
   name: string;
