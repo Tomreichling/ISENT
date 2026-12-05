@@ -27,5 +27,23 @@
     "date": "2026-09-04T09:00:00",
     "place": "Plages du Mourillon, Toulon",
     "content": "Prêt pour une nouvelle année ?Alors pour terminer la Semaine rendez-vous vendredi pour une grande journée de cohésion sur les plages du Mourillon !"
+  },
+  {
+    "id": "a7d225fb43548647b771",
+    "title": "Nuit Du Code 2027",
+    "subtitle": "CINQUEME ÉDITION",
+    "author": "ISEN Engineering",
+    "date": "2027-02-05T19:00:00",
+    "place": "PCM Toulon",
+    "content": "Imaginez 10 heures pour passer de l'idée au code, avec ton équipe de 4 à 7, sur un thème révélé le jour même par une grande entreprise. C'est 100 % gratuit : traiteur, tee-shirt, coachs toute la nuit, rien à payer ! L'édition 2026 a réuni près de 200 étudiants au Palais des Congrès de Toulon, et les gagnants repartent avec des trophées, des cartes cadeaux et des places de concert. Un week-end pour coder, se dépasser et repartir avec un projet concret !"
+  },
+  {
+    "id": "1890cc9d53cbd589e1c3",
+    "title": "Noël des Assos",
+    "subtitle": "MERRY CHRISTMAS",
+    "author": "ISEN Engineering",
+    "date": "2026-12-17T16:00:00",
+    "place": "Lounge",
+    "content": "Venez fêter Noël et partager un moment convivial avec les associations de l'école. Au programme : musique, goûters et surprises !"
   }
 ]

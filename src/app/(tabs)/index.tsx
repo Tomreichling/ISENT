@@ -26,6 +26,11 @@ export default function Index() {
   const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
   const now = Date.now();
 
+  const nextEvent = events
+    .filter((event) => Date.parse(event.date) >= now)
+    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
+    .slice(0, 1);
+
   async function load_credentials() {
     const storedCredentials = await AsyncStorage.getItem("credentials");
     if (storedCredentials !== null) {
@@ -94,7 +99,7 @@ export default function Index() {
         )}
       />
       <FlatList
-        data={events.slice(0, 1)}
+        data={nextEvent}
         ListEmptyComponent={<Text>No events</Text>}
         renderItem={({ item }) => <EventCardHome event={item} />}
       />
