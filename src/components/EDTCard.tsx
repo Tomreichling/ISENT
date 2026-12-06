@@ -1,19 +1,17 @@
 import { View, Text, StyleSheet } from "react-native";
 import theme from "../theme";
 
-import { Agenda } from "../types/api";
+import { Class } from "../types/class";
 
-export default function EDTCard({ id, title, start, end, className }: Agenda) {
-  const startTime = new Date(start).toLocaleTimeString("en-GB", {
+export default function EDTCard({ c }: { c: Class }) {
+  const startTime = new Date(c.start).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
   });
-  const endTime = new Date(end).toLocaleTimeString("en-GB", {
+  const endTime = new Date(c.end).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
   });
-  // const room = rooms.join(", ");
-  // const teacher = teachers.join(", ");
 
   return (
     <View style={styles.container}>
@@ -23,8 +21,11 @@ export default function EDTCard({ id, title, start, end, className }: Agenda) {
       </View>
       <View style={styles.card}>
         <View style={styles.content}>
-          <Text style={styles.subject}>{title}</Text>
-          {/* <Text style={styles.details}>{`Salle ${room} | ${teacher}`}</Text> */}
+          <Text style={styles.subject}>{c.subject}</Text>
+          <Text style={styles.details}>{c.type}</Text>
+          <Text style={styles.details}>
+            {`${(c.rooms ?? []).join(", ") || "-"} | ${(c.teachers ?? []).join(", ") || "-"}`}
+          </Text>
         </View>
       </View>
     </View>
@@ -53,7 +54,6 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    height: 100,
     backgroundColor: theme.lightRed,
     borderRadius: 20,
     flexDirection: "row",
