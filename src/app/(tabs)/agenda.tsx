@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View, Pressable } from "react-native";
 import { Image } from "expo-image";
+import { router } from "expo-router";
 import EDTCard from "../../components/EDTCard";
 import { Agenda, API_ENDPOINT } from "../../types/api";
 import theme from "../../theme";
 import Loading from "../../components/Loading";
 import { useCredentials, logout } from "../../utils/credentials";
 import { Class, DEFAULT_CLASS } from "../../types/class";
+import { storeClassEventDetails } from "../../utils/classEventStore";
 
 type AgendaNamesIds = Record<string, string | true>;
 
@@ -230,7 +232,33 @@ export default function AgendaScreen() {
         {courses === null && !loadingError && <Loading />}
         {loadingError && <Text>{loadingError}</Text>}
         {classes &&
-          classes.map((c, index) => <EDTCard key={`${c.id}-${index}`} c={c} />)}
+          classes.map((c, i) => {
+            const eventDetails = {
+              title: courses?.[i]?.title ?? c.courseName,
+              subject: c.subject,
+              type: c.type,
+              rooms: c.rooms,
+              teachers: c.teachers,
+              students: c.students,
+              groups: c.groups,
+              courseName: c.courseName,
+              module: c.module,
+              start: c.start,
+              end: c.end,
+            };
+
+            return (
+              <Pressable
+                key={`${c.id}-${i}`}
+                onPress={() => {
+                  const eventKey = storeClassEventDetails(eventDetails);
+                  router.push(`/classEvent/${eventKey}`);
+                }}
+              >
+                <EDTCard c={c} />
+              </Pressable>
+            );
+          })}
         {courses !== null && courses.length === 0 && (
           <Text>You have no courses for that day.</Text>
         )}

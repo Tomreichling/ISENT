@@ -12,6 +12,8 @@ export interface Class {
   end: string;
 }
 
+export type ClassEventDetails = Omit<Class, "id"> & { title: string };
+
 export const DEFAULT_CLASS: (id: string) => Class = (id) => ({
   id: id,
   subject: "Something went wrong",
