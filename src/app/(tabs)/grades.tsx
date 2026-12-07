@@ -76,12 +76,18 @@ export default function Grades() {
   }
 
   let studentGPA = 0;
-  if (grade && grade.length > 0) {
+  const ok_grades = grade.filter(
+    (g) => g.note && g.note.replace("-", "").trim() !== "",
+  );
+  let count = 0;
+  if (ok_grades && ok_grades.length > 0) {
     let sum = 0;
-    for (const item of grade) {
+    for (const item of ok_grades) {
+      if (isNaN(Number(item.note))) continue;
       sum += Number(item.note);
+      count++;
     }
-    studentGPA = roundGrade(sum / grade.length);
+    studentGPA = roundGrade(sum / count);
   }
 
   // let classGPA = 0;
