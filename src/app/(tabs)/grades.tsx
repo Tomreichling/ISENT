@@ -86,15 +86,28 @@ export default function Grades() {
     classGPA = roundGrade(sum2 / classGrade.length);
   }
 
+  const semesterCode = grade[0]?.code
+    .split("_")
+    .find((part) => part.startsWith("S"));
+  const semester = semesterCode
+    ? `Semester ${semesterCode.slice(1)}`
+    : "Semester N/A";
+  const currentYear = new Date().getFullYear();
+  const currentMonth = new Date().getMonth();
+  const academicYear =
+    currentMonth >= 9 - 1 // September
+      ? `${currentYear}-${currentYear + 1}`
+      : `${currentYear - 1}-${currentYear}`;
+
   return (
     <View style={styles.container}>
       <Title label={`Your Grades`} />
 
       <View style={styles.row}>
         <View style={styles.chip}>
-          <Text style={styles.chipText}>Semester x</Text>
+          <Text style={styles.chipText}>{semester}</Text>
         </View>
-        <Text style={styles.year}>ISEN 20xx-20xx</Text>
+        <Text style={styles.year}>{`ISEN ${academicYear}`}</Text>
       </View>
 
       <View style={styles.average}>
