@@ -1,9 +1,16 @@
-import { StyleSheet, Text, View, FlatList } from "react-native";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import GradeCard from "../../components/GradeCard";
+import Login from "../../components/Login";
+import Title from "../../components/Title";
 import theme from "../../theme";
 import { API_ENDPOINT, Grade } from "../../types/api";
-import GradeCard from "../../components/GradeCard";
-import Title from "../../components/Title";
 import Loading from "../../components/Loading";
 import { useCredentials, logout } from "../../utils/credentials";
 
@@ -77,14 +84,14 @@ export default function Grades() {
     studentGPA = roundGrade(sum / grade.length);
   }
 
-  let classGPA = 0;
-  if (classGrade && classGrade.length > 0) {
-    let sum2 = 0;
-    for (const item of classGrade) {
-      sum2 += Number(item.note);
-    }
-    classGPA = roundGrade(sum2 / classGrade.length);
-  }
+  // let classGPA = 0;
+  // if (classGrade && classGrade.length > 0) {
+  //   let sum2 = 0;
+  //   for (const item of classGrade) {
+  //     sum2 += Number(item.note);
+  //   }
+  //   classGPA = roundGrade(sum2 / classGrade.length);
+  // }
 
   const semesterCode = grade[0]?.code
     .split("_")
@@ -114,7 +121,7 @@ export default function Grades() {
         <Text style={styles.averageLabel}>GPA (Grade Point Average)</Text>
         <Text style={styles.averageValue}>{studentGPA} / 20</Text>
         <View style={styles.separator} />
-        <Text style={styles.averageClass}>Class average : {classGPA}</Text>
+        {/* <Text style={styles.averageClass}>Class average : {classGPA}</Text> */}
       </View>
 
       <Text style={styles.section}>Latest Grades</Text>

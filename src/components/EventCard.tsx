@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View, Pressable, Linking } from "react-native";
 import { Image } from "expo-image";
+import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import theme from "../theme";
 import { StudentLifeEvent } from "../types/life";
 

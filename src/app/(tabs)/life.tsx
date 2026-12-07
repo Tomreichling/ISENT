@@ -1,11 +1,11 @@
-import { FlatList, StyleSheet, Text, View, Pressable } from "react-native";
-import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect, useState } from "react";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
-import Title from "../../components/Title";
 import EventCard from "../../components/EventCard";
-import { StudentLifeEvent } from "../../types/life";
+import Title from "../../components/Title";
 import theme from "../../theme";
+import { StudentLifeEvent } from "../../types/life";
 
 import loadedEvents from "../../data/life.json";
 
@@ -57,7 +57,7 @@ export default function Life() {
     await AsyncStorage.setItem("student-life-liked", JSON.stringify(new_likes));
   }
 
-  const HEADER = (
+  return (
     <View style={styles.container}>
       <Title label={`Student life & events`} />
       <Text>Meet. Share. Have fun.</Text>
@@ -111,35 +111,38 @@ export default function Life() {
           </Text>
         </Pressable>
       </View>
+      <FlatList
+        data={events}
+        style={styles.list}
+        contentContainerStyle={styles.listContent}
+        ListEmptyComponent={<Text>No events</Text>}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <EventCard
+            event={item}
+            liked={likes.includes(item.id)}
+            onToggle={() => toggleLike(item.id)}
+          />
+        )}
+      />
     </View>
-  );
-
-  return (
-    <FlatList
-      data={events}
-      contentContainerStyle={styles.container}
-      ListHeaderComponent={HEADER}
-      ListEmptyComponent={<Text>No events</Text>}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => (
-        <EventCard
-          event={item}
-          liked={likes.includes(item.id)}
-          onToggle={() => toggleLike(item.id)}
-        />
-      )}
-    />
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 5,
     backgroundColor: theme.background,
   },
+  list: {
+    flex: 1,
+  },
+  listContent: {
+    paddingBottom: 16,
+  },
   filtersList: {
-    marginTop: 20,
+    marginVertical: 20,
     flexDirection: "row",
     gap: 10,
   },
@@ -159,6 +162,6 @@ const styles = StyleSheet.create({
     borderColor: theme.activeGray,
   },
   events: {
-    marginTop: 15,
+    marginVertical: 15,
   },
 });
