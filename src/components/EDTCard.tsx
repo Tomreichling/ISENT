@@ -68,11 +68,11 @@ const styles = StyleSheet.create({
   subject: {
     fontSize: 18,
     fontWeight: "600",
-    color: theme.primary,
+    color: theme.secondary,
   },
   details: {
     fontSize: 15,
-    color: theme.primary,
+    color: theme.secondary,
     marginTop: 10,
   },
 });
