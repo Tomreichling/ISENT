@@ -10,9 +10,9 @@ function formatEventDate(isoDate: string) {
     return { day: "--", month: "---", time: "--:--" };
   }
 
-  const day = date.toLocaleDateString("en-US", { day: "2-digit" });
+  const day = date.toLocaleDateString("en-GB", { day: "2-digit" });
   const month = date
-    .toLocaleDateString("en-US", { month: "short" })
+    .toLocaleDateString("en-GB", { month: "short" })
     .replace(".", "")
     .toUpperCase();
   const time = date.toLocaleTimeString("en-GB", {

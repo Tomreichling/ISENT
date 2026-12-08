@@ -1,6 +1,6 @@
-import { useEffect, useMemo } from "react";
+import { Stack, useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
 import theme from "../../theme";
 import {
   getClassEventDetails,
@@ -44,10 +44,8 @@ export default function ClassEvent() {
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
+      <Stack.Screen options={{ title: event.title }} />
       <Text style={styles.title}>{event.courseName || event.title}</Text>
-      {event.courseName && event.title !== event.courseName && (
-        <Text style={styles.subtitle}>{event.title}</Text>
-      )}
 
       <View style={styles.detailsCard}>
         <DetailRow label="Subject" value={event.subject} />
@@ -90,10 +88,6 @@ const styles = StyleSheet.create({
     color: theme.black,
     fontSize: 26,
     fontWeight: "bold",
-  },
-  subtitle: {
-    color: theme.activeGray,
-    fontSize: 15,
   },
   detailsCard: {
     backgroundColor: theme.white,
