@@ -13,7 +13,7 @@ import loadedEvents from "../../data/life.json";
 import theme from "../../theme";
 import { Agenda, API_ENDPOINT, Grade } from "../../types/api";
 import { Class, DEFAULT_CLASS } from "../../types/class";
-import { useCredentials, logout } from "../../utils/credentials";
+import { logout, useCredentials } from "../../utils/credentials";
 
 export default function Index() {
   const [grade, setGrade] = useState<Grade[] | null>(null);
@@ -168,7 +168,11 @@ export default function Index() {
         <Link href="/grades">
           <Image
             source={require("../../../assets/tabsIcon/arrow.svg")}
-            style={{ width: 24, height: 24 }}
+            style={{
+              width: 24,
+              height: 24,
+              justifyContent: "center",
+            }}
           />
         </Link>
       </View>
