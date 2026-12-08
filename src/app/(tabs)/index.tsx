@@ -2,26 +2,23 @@ import { Image } from "expo-image";
 import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { StudentLifeEvent } from "../../types/life";
+import EDTCardHome from "@/components/EDTCardHome";
 
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import EventCardHome from "../../components/EventCardHome";
 import GradeCard from "../../components/GradeCard";
-import Login from "../../components/Login";
+import Loading from "../../components/Loading";
 import Title from "../../components/Title";
 import loadedEvents from "../../data/life.json";
 import theme from "../../theme";
-import { API_ENDPOINT, Grade } from "../../types/api";
-import Loading from "../../components/Loading";
+import { Agenda, API_ENDPOINT, Grade } from "../../types/api";
+import { Class, DEFAULT_CLASS } from "../../types/class";
 import { useCredentials, logout } from "../../utils/credentials";
 
 export default function Index() {
   const [grade, setGrade] = useState<Grade[]>([]);
+  const [nextCourse, setNextCourse] = useState<Class | null>(null);
+  const [nextCourseLoading, setNextCourseLoading] = useState(true);
   const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
   const now = Date.now();
 
@@ -51,8 +48,97 @@ export default function Index() {
     setGrade(data);
   }
 
+  async function load_next_course() {
+    if (!credentials) {
+      return;
+    }
+
+    setNextCourseLoading(true);
+    setNextCourse(null);
+
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+
+    const end = new Date(start);
+    end.setDate(end.getDate() + 7);
+
+    try {
+      const response = await fetch(
+        `${API_ENDPOINT}/agenda?start=${start.getTime()}&end=${end.getTime()}`,
+        {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+            Token: credentials.token,
+          },
+        },
+      );
+
+      if (response.status === 401 || response.status === 403) {
+        await logout();
+        return;
+      }
+
+      if (!response.ok) {
+        setNextCourse(null);
+        return;
+      }
+
+      const agenda = (await response.json()) as Agenda[];
+      const nextEvent = agenda
+        .filter((event) => Date.parse(event.start) >= Date.now())
+        .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
+
+      if (!nextEvent) {
+        setNextCourse(null);
+        return;
+      }
+
+      const classResponse = await fetch(
+        `${API_ENDPOINT}/agenda/event/${nextEvent.id}`,
+        {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+            Token: credentials.token,
+          },
+        },
+      );
+
+      if (classResponse.status === 401 || classResponse.status === 403) {
+        await logout();
+        return;
+      }
+
+      if (!classResponse.ok) {
+        setNextCourse({
+          ...DEFAULT_CLASS(nextEvent.id),
+          start: nextEvent.start,
+          end: nextEvent.end,
+          subject: nextEvent.title,
+        });
+        return;
+      }
+
+      const classData = (await classResponse.json()) as Class;
+      setNextCourse({
+        ...(classData.courseName ? classData : DEFAULT_CLASS(nextEvent.id)),
+        id: nextEvent.id,
+        start: nextEvent.start,
+        end: nextEvent.end,
+        subject:
+          classData.courseName ? classData.subject : nextEvent.title,
+      });
+    } catch {
+      setNextCourse(null);
+    } finally {
+      setNextCourseLoading(false);
+    }
+  }
+
   useEffect(() => {
-    load_grade();
+    void load_grade();
+    void load_next_course();
   }, [credentials]);
 
   if (!credentials) {
@@ -70,8 +156,14 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <Title label={`Hello ${betterFirstName} !`} />
+
+      <View style={styles.containerAgenda}>
+        <Text style={styles.title}>Next Course</Text>
+        {nextCourseLoading ? <Loading /> : nextCourse ? <EDTCardHome c={nextCourse} /> : <Text>No upcoming course</Text>}
+      </View>
+
       <View style={{ flexDirection: "row" }}>
-        <Text style={styles.title}> Latest Grades</Text>
+        <Text style={styles.title}>Latest Grades</Text>
         <Link href="/grades">
           <Image
             source={require("../../../assets/tabsIcon/arrow.svg")}
@@ -79,6 +171,7 @@ export default function Index() {
           />
         </Link>
       </View>
+
       <FlatList
         data={grade.slice(0, 2)}
         renderItem={({ item }) => (
@@ -90,6 +183,7 @@ export default function Index() {
           />
         )}
       />
+      <Text style={styles.title}>Events</Text>
       <FlatList
         data={nextEvent}
         ListEmptyComponent={<Text>No events</Text>}
@@ -111,7 +205,10 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "600",
     color: theme.black,
-    marginBottom: 10,
     marginRight: 20,
+    marginLeft: 5,
+  },
+  containerAgenda: {
+    gap: 15,
   },
 });
