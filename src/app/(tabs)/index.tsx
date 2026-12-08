@@ -3,13 +3,7 @@ import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { StudentLifeEvent } from "../../types/life";
 
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import EventCardHome from "../../components/EventCardHome";
 import GradeCard from "../../components/GradeCard";
 import Login from "../../components/Login";
@@ -21,7 +15,7 @@ import Loading from "../../components/Loading";
 import { useCredentials, logout } from "../../utils/credentials";
 
 export default function Index() {
-  const [grade, setGrade] = useState<Grade[]>([]);
+  const [grade, setGrade] = useState<Grade[] | null>(null);
   const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
   const now = Date.now();
 
@@ -59,10 +53,6 @@ export default function Index() {
     return null;
   }
 
-  if (!grade) {
-    return <Loading />;
-  }
-
   const firstName = credentials.username.split(".")[0];
   const betterFirstName =
     firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase(); //We just want to put the first letter to UpperCase with this
@@ -79,17 +69,22 @@ export default function Index() {
           />
         </Link>
       </View>
-      <FlatList
-        data={grade.slice(0, 2)}
-        renderItem={({ item }) => (
-          <GradeCard
-            date={item.date}
-            name={item.name}
-            note={item.note}
-            code={item.code}
-          />
-        )}
-      />
+      {grade === null ? (
+        <Loading />
+      ) : (
+        <FlatList
+          data={grade.slice(0, 2)}
+          ListEmptyComponent={<Text>No grades</Text>}
+          renderItem={({ item }) => (
+            <GradeCard
+              date={item.date}
+              name={item.name}
+              note={item.note}
+              code={item.code}
+            />
+          )}
+        />
+      )}
       <FlatList
         data={nextEvent}
         ListEmptyComponent={<Text>No events</Text>}
