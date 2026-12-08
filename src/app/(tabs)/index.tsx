@@ -16,7 +16,7 @@ import { Class, DEFAULT_CLASS } from "../../types/class";
 import { useCredentials, logout } from "../../utils/credentials";
 
 export default function Index() {
-  const [grade, setGrade] = useState<Grade[]>([]);
+  const [grade, setGrade] = useState<Grade[] | null>(null);
   const [nextCourse, setNextCourse] = useState<Class | null>(null);
   const [nextCourseLoading, setNextCourseLoading] = useState(true);
   const events: StudentLifeEvent[] = loadedEvents as StudentLifeEvent[];
@@ -126,8 +126,7 @@ export default function Index() {
         id: nextEvent.id,
         start: nextEvent.start,
         end: nextEvent.end,
-        subject:
-          classData.courseName ? classData.subject : nextEvent.title,
+        subject: classData.courseName ? classData.subject : nextEvent.title,
       });
     } catch {
       setNextCourse(null);
@@ -145,10 +144,6 @@ export default function Index() {
     return null;
   }
 
-  if (!grade) {
-    return <Loading />;
-  }
-
   const firstName = credentials.username.split(".")[0];
   const betterFirstName =
     firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase(); //We just want to put the first letter to UpperCase with this
@@ -159,7 +154,13 @@ export default function Index() {
 
       <View style={styles.containerAgenda}>
         <Text style={styles.title}>Next Course</Text>
-        {nextCourseLoading ? <Loading /> : nextCourse ? <EDTCardHome c={nextCourse} /> : <Text>No upcoming course</Text>}
+        {nextCourseLoading ? (
+          <Loading />
+        ) : nextCourse ? (
+          <EDTCardHome c={nextCourse} />
+        ) : (
+          <Text>No upcoming course</Text>
+        )}
       </View>
 
       <View style={{ flexDirection: "row" }}>
@@ -171,18 +172,22 @@ export default function Index() {
           />
         </Link>
       </View>
-
-      <FlatList
-        data={grade.slice(0, 2)}
-        renderItem={({ item }) => (
-          <GradeCard
-            date={item.date}
-            name={item.name}
-            note={item.note}
-            code={item.code}
-          />
-        )}
-      />
+      {grade === null ? (
+        <Loading />
+      ) : (
+        <FlatList
+          data={grade.slice(0, 2)}
+          ListEmptyComponent={<Text>No grades</Text>}
+          renderItem={({ item }) => (
+            <GradeCard
+              date={item.date}
+              name={item.name}
+              note={item.note}
+              code={item.code}
+            />
+          )}
+        />
+      )}
       <Text style={styles.title}>Events</Text>
       <FlatList
         data={nextEvent}
