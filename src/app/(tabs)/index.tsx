@@ -6,13 +6,12 @@ import { StudentLifeEvent } from "../../types/life";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import EventCardHome from "../../components/EventCardHome";
 import GradeCard from "../../components/GradeCard";
-import Login from "../../components/Login";
+import Loading from "../../components/Loading";
 import Title from "../../components/Title";
 import loadedEvents from "../../data/life.json";
 import theme from "../../theme";
 import { API_ENDPOINT, Grade } from "../../types/api";
-import Loading from "../../components/Loading";
-import { useCredentials, logout } from "../../utils/credentials";
+import { logout, useCredentials } from "../../utils/credentials";
 
 export default function Index() {
   const [grade, setGrade] = useState<Grade[] | null>(null);
@@ -65,7 +64,11 @@ export default function Index() {
         <Link href="/grades">
           <Image
             source={require("../../../assets/tabsIcon/arrow.svg")}
-            style={{ width: 24, height: 24 }}
+            style={{
+              width: 24,
+              height: 24,
+              justifyContent: "center",
+            }}
           />
         </Link>
       </View>
