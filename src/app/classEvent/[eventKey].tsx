@@ -44,7 +44,13 @@ export default function ClassEvent() {
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
-      <Stack.Screen options={{ title: event.title }} />
+      <Stack.Screen
+        options={{
+          title: event.title,
+          headerTransparent: false,
+          headerStyle: { backgroundColor: theme.background },
+        }}
+      />
       <Text style={styles.title}>{event.courseName || event.title}</Text>
 
       <View style={styles.detailsCard}>
