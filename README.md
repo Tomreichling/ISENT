@@ -25,3 +25,12 @@ It is built over [ISEN-API](https://github.com/AYDEV-FR/ISEN-API)
    ```bash
    npx expo start
    ```
+
+## Build
+
+### iOS
+
+```bash
+npx expo prebuild --platform ios --clean
+npx expo run:ios --device --configuration Release
+```
