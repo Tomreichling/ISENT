@@ -8,6 +8,17 @@
 
 It is built over [ISEN-API](https://github.com/AYDEV-FR/ISEN-API)
 
+## Screenshots
+
+<p align="center">
+  <img src="./docs/screenshots/home.png" alt="Home tab" width="100">
+  <img src="./docs/screenshots/agenda.png" alt="Agenda tab" width="100">
+  <img src="./docs/screenshots/agenda-details.png" alt="Agenda details" width="100">
+  <img src="./docs/screenshots/grades.png" alt="Grades tab" width="100">
+  <img src="./docs/screenshots/life.png" alt="Student life tab" width="100">
+  <img src="./docs/screenshots/profile.png" alt="Profile tab" width="100">
+</p>
+
 ## Requirements
 
 - A running instance of [ISEN-API](https://github.com/AYDEV-FR/ISEN-API). The URL should be set in `./src/types/api.ts` (`API_ENDPOINT`) ex: `https://example.com/v1`
